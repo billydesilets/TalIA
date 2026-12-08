@@ -4,6 +4,7 @@ import { z } from "zod/v4";
 import { cheminPdf, formulaireParCode, formulairesPourRecours, typesDeRecours, type Catalogue } from "./catalogue";
 import { chercherArticles, type Article } from "./corpus";
 import { listerChamps, remplirFormulaire } from "./pdf";
+import { creerRecuPaiement } from "./recu";
 
 export interface FichierGenere {
   id: string;
@@ -126,5 +127,29 @@ export function creerOutils(ctx: ContexteOutils) {
     run: async ({ depart, jours, mois }) => ajouterJours(depart, jours ?? 0, mois ?? 0),
   });
 
-  return [chercher, formulaires, champs, remplir, date];
+  const recu = betaZodTool({
+    name: "creer_recu_paiement",
+    description:
+      "Crée un reçu de paiement en PDF, à faire signer par la personne qui a reçu l'argent (montant, date, objet, signatures). " +
+      "Ce n'est pas un formulaire du TAL : c'est la preuve écrite qu'une somme a été payée, par exemple un loyer en retard réglé avant l'audience. " +
+      "Toutes les valeurs viennent de la personne; demande celles qui manquent.",
+    inputSchema: z.object({
+      payeur: z.string().describe("Nom de la personne qui a payé"),
+      beneficiaire: z.string().describe("Nom de la personne qui a reçu l'argent"),
+      adresseLogement: z.string(),
+      montant: z.string().describe("Ex. « 2 800,00 $ »"),
+      datePaiement: z.string().describe("Date du paiement, ex. « 2026-12-05 »"),
+      modePaiement: z.string().describe("Ex. virement Interac, chèque no 123, comptant"),
+      objet: z.string().describe("Ce que le paiement couvre, ex. loyers de novembre et décembre 2026, intérêts et frais"),
+      numeroDossierTal: z.string().optional(),
+    }),
+    run: async (infos) => {
+      const pdf = await creerRecuPaiement(infos);
+      const id = randomUUID();
+      ctx.surFichier({ id, code: "RECU", nomFichier: "recu-de-paiement.pdf", pdf, remplis: [], ignores: [] });
+      return JSON.stringify({ fichier: id });
+    },
+  });
+
+  return [chercher, formulaires, champs, remplir, date, recu];
 }

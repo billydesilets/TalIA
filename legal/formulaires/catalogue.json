@@ -1,6 +1,6 @@
 {
   "source": "https://www.tal.gouv.qc.ca/fr/formulaires",
-  "verifie_le": "2026-12-07",
+  "verifie_le": "2026-12-08",
   "note": "PDF officiels téléchargés le 2026-12-07, en français, tous remplissables (champs AcroForm). Dossiers classés par type de demande.",
   "base_pdf": "https://www.tal.gouv.qc.ca/sites/default/files/",
   "formulaires": [
@@ -244,6 +244,21 @@
       "page": "https://www.tal.gouv.qc.ca/fr/depot-d-une-demande/notification-d-une-demande-a-l-autre-partie",
       "local": "tous/TAL_011_I.pdf",
       "champs_remplissables": 88
+    },
+    {
+      "code": "TAL-013",
+      "fichier": "TAL_013_E.pdf",
+      "nom": "Désistement ou entente",
+      "qui": "partie demanderesse (désistement) ou les deux parties (entente)",
+      "recours": [
+        "tous",
+        "reglement_amiable"
+      ],
+      "type": "fin_de_dossier",
+      "regle": "Désistement : signé par la partie demanderesse, il ferme le dossier. Entente : signée par les parties, elle ferme le dossier une fois produite au TAL, sauf si la partie demanderesse demande par écrit la suspension du dossier (case Suspension). À transmettre au TAL avec le numéro de dossier.",
+      "page": "https://www.tal.gouv.qc.ca/fr/modeles-d-avis/desistement-ou-entente",
+      "local": "tous/TAL_013_E.pdf",
+      "champs_remplissables": 45
     }
   ],
   "a_completer": [

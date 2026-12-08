@@ -9,6 +9,7 @@ import { chargerCatalogue, cheminPdf, formulaireParCode, formulairesPourRecours 
 import { chercherArticles, type Article } from "./corpus";
 import { ajouterJours } from "./outils";
 import { listerChamps, remplirFormulaire } from "./pdf";
+import { creerRecuPaiement } from "./recu";
 
 const catalogue = chargerCatalogue();
 
@@ -69,6 +70,29 @@ describe("remplissage du vrai PDF", () => {
     const relu = (await PDFDocument.load(res.pdf)).getForm();
     expect(relu.getTextField("Loyer mensuel").getText()).toBe("1 200 $");
     expect(relu.getCheckBox("1971RF").isChecked()).toBe(true);
+  });
+});
+
+describe("règlement avant l'audience", () => {
+  it("propose le Désistement ou entente (TAL-013) pour un règlement à l'amiable", () => {
+    const codes = formulairesPourRecours(catalogue, "reglement_amiable").map((f) => f.code);
+    expect(codes[0]).toBe("TAL-013");
+  });
+
+  it("crée un reçu de paiement lisible avec le montant et les deux noms", async () => {
+    const pdf = await creerRecuPaiement({
+      payeur: "Alex Tremblay",
+      beneficiaire: "Sam Gagnon",
+      adresseLogement: "123, rue Principale, app. 4, Sherbrooke",
+      montant: "2 800,00 $",
+      datePaiement: "2026-12-05",
+      modePaiement: "Virement Interac",
+      objet: "Loyers de novembre et décembre 2026",
+      numeroDossierTal: "123456 31 20261101 G",
+    });
+    const doc = await PDFDocument.load(pdf);
+    expect(doc.getPageCount()).toBe(1);
+    expect(doc.getTitle()).toBe("Reçu de paiement");
   });
 });
 
