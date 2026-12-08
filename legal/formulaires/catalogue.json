@@ -259,6 +259,21 @@
       "page": "https://www.tal.gouv.qc.ca/fr/modeles-d-avis/desistement-ou-entente",
       "local": "tous/TAL_013_E.pdf",
       "champs_remplissables": 45
+    },
+    {
+      "code": "TAL-009",
+      "fichier": "TAL_009_E.pdf",
+      "nom": "Acte de représentation – Avocat",
+      "qui": "avocat qui représente une partie",
+      "recours": [
+        "tous",
+        "representation"
+      ],
+      "type": "representation",
+      "regle": "L'avocat le transmet au Tribunal. Un avocat ne peut pas représenter une partie quand la demande vise seulement une petite créance (15 000 $ ou moins, sans les intérêts). Pour un mandataire qui n'est pas avocat, il n'y a pas de formulaire du TAL : il faut un mandat écrit et signé (personne physique) ou une résolution du conseil d'administration (personne morale).",
+      "page": "https://www.tal.gouv.qc.ca/fr/Personnes-visees-par-la-representation-a-l-audience",
+      "local": "tous/TAL_009_E.pdf",
+      "champs_remplissables": 51
     }
   ],
   "a_completer": [

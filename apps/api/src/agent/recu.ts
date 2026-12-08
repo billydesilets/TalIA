@@ -13,14 +13,18 @@ export interface InfosRecu {
   numeroDossierTal?: string;
 }
 
-/**
- * Reçu de paiement à faire signer par la personne qui reçoit l'argent.
- * Ce n'est pas un formulaire du TAL : c'est une preuve écrite, utile avant l'audience
- * ou avec un désistement ou une entente (TAL-013).
- */
-export async function creerRecuPaiement(infos: InfosRecu): Promise<Uint8Array> {
+interface DocumentSimple {
+  titre: string;
+  sousTitre: string;
+  champs: [string, string][];
+  declaration: string;
+  signataires: string[];
+}
+
+/** Document d'une page : titre, champs, déclaration, lignes de signature et de date. */
+async function documentSimple(d: DocumentSimple): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
-  doc.setTitle("Reçu de paiement");
+  doc.setTitle(d.titre);
   const page = doc.addPage([612, 792]);
   const normal = await doc.embedFont(StandardFonts.Helvetica);
   const gras = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -32,10 +36,9 @@ export async function creerRecuPaiement(infos: InfosRecu): Promise<Uint8Array> {
     page.drawText(t, { x, y, size: taille, font: police, color: couleur });
   };
   const lignes = (t: string, largeur: number) => {
-    const mots = t.split(/\s+/);
     const res: string[] = [];
     let courante = "";
-    for (const m of mots) {
+    for (const m of t.split(/\s+/)) {
       const essai = courante ? `${courante} ${m}` : m;
       if (normal.widthOfTextAtSize(essai, 11) > largeur && courante) {
         res.push(courante);
@@ -46,11 +49,46 @@ export async function creerRecuPaiement(infos: InfosRecu): Promise<Uint8Array> {
     return res;
   };
 
-  texte("Reçu de paiement", 64, 22, gras);
+  texte(d.titre, 64, 22, gras);
   y -= 22;
-  texte("À signer par la personne qui a reçu le paiement.", 64, 10, normal, gris);
+  texte(d.sousTitre, 64, 10, normal, gris);
   y -= 36;
 
+  for (const [etiquette, valeur] of d.champs) {
+    texte(etiquette, 64, 10, gras, gris);
+    for (const l of lignes(valeur, 340)) {
+      texte(l, 208);
+      y -= 16;
+    }
+    y -= 8;
+  }
+
+  y -= 12;
+  for (const l of lignes(d.declaration, 484)) {
+    texte(l, 64);
+    y -= 16;
+  }
+
+  for (const nom of d.signataires) {
+    y -= 56;
+    page.drawLine({ start: { x: 64, y }, end: { x: 330, y }, thickness: 0.8, color: encre });
+    page.drawLine({ start: { x: 380, y }, end: { x: 548, y }, thickness: 0.8, color: encre });
+    y -= 14;
+    texte(`Signature de ${nom}`, 64, 9, normal, gris);
+    texte("Date", 380, 9, normal, gris);
+  }
+
+  y = 64;
+  texte("Gardez une copie signée. Préparé avec Talia.", 64, 9, normal, gris);
+  return doc.save();
+}
+
+/**
+ * Reçu de paiement à faire signer par la personne qui reçoit l'argent.
+ * Ce n'est pas un formulaire du TAL : c'est une preuve écrite, utile avant l'audience
+ * ou avec un désistement ou une entente (TAL-013).
+ */
+export function creerRecuPaiement(infos: InfosRecu): Promise<Uint8Array> {
   const champs: [string, string][] = [
     ["Payé par", infos.payeur],
     ["Reçu par", infos.beneficiaire],
@@ -61,40 +99,43 @@ export async function creerRecuPaiement(infos: InfosRecu): Promise<Uint8Array> {
     ["Pour", infos.objet],
   ];
   if (infos.numeroDossierTal) champs.push(["Dossier au TAL", infos.numeroDossierTal]);
+  return documentSimple({
+    titre: "Reçu de paiement",
+    sousTitre: "À signer par la personne qui a reçu le paiement.",
+    champs,
+    declaration: `Je, soussigné(e), ${infos.beneficiaire}, confirme avoir reçu de ${infos.payeur} la somme de ${infos.montant} le ${infos.datePaiement}, pour : ${infos.objet}.`,
+    signataires: [infos.beneficiaire, infos.payeur],
+  });
+}
 
-  for (const [etiquette, valeur] of champs) {
-    texte(etiquette, 64, 10, gras, gris);
-    for (const l of lignes(valeur, 340)) {
-      texte(l, 208);
-      y -= 16;
-    }
-    y -= 8;
-  }
+export interface InfosMandat {
+  mandant: string;
+  mandataire: string;
+  /** Lien du mandataire avec la personne, ex. « conjointe », « gestionnaire de l'immeuble ». */
+  lien?: string;
+  adresseLogement: string;
+  numeroDossierTal?: string;
+  /** Ex. « l'audience du 15 janvier 2027 » ou « toutes les étapes du dossier ». */
+  portee: string;
+}
 
-  y -= 12;
-  for (const l of lignes(
-    `Je, soussigné(e), ${infos.beneficiaire}, confirme avoir reçu de ${infos.payeur} la somme de ${infos.montant} le ${infos.datePaiement}, pour : ${infos.objet}.`,
-    484,
-  )) {
-    texte(l, 64);
-    y -= 16;
-  }
-
-  y -= 56;
-  page.drawLine({ start: { x: 64, y }, end: { x: 330, y }, thickness: 0.8, color: encre });
-  page.drawLine({ start: { x: 380, y }, end: { x: 548, y }, thickness: 0.8, color: encre });
-  y -= 14;
-  texte(`Signature de ${infos.beneficiaire}`, 64, 9, normal, gris);
-  texte("Date", 380, 9, normal, gris);
-
-  y -= 56;
-  page.drawLine({ start: { x: 64, y }, end: { x: 330, y }, thickness: 0.8, color: encre });
-  page.drawLine({ start: { x: 380, y }, end: { x: 548, y }, thickness: 0.8, color: encre });
-  y -= 14;
-  texte(`Signature de ${infos.payeur}`, 64, 9, normal, gris);
-  texte("Date", 380, 9, normal, gris);
-
-  y = 64;
-  texte("Gardez une copie signée. Préparé avec Talia.", 64, 9, normal, gris);
-  return doc.save();
+/**
+ * Mandat écrit pour qu'une personne physique se fasse représenter au TAL par
+ * quelqu'un qui n'est pas avocat. Le TAL exige un mandat écrit, signé par la personne représentée.
+ */
+export function creerMandat(infos: InfosMandat): Promise<Uint8Array> {
+  const champs: [string, string][] = [
+    ["Personne représentée", infos.mandant],
+    ["Représentant(e)", infos.lien ? `${infos.mandataire} (${infos.lien})` : infos.mandataire],
+    ["Logement", infos.adresseLogement],
+  ];
+  if (infos.numeroDossierTal) champs.push(["Dossier au TAL", infos.numeroDossierTal]);
+  champs.push(["Pour", infos.portee]);
+  return documentSimple({
+    titre: "Mandat de représentation",
+    sousTitre: "Tribunal administratif du logement. Signé par la personne représentée.",
+    champs,
+    declaration: `Je, soussigné(e), ${infos.mandant}, donne mandat à ${infos.mandataire} de me représenter devant le Tribunal administratif du logement${infos.numeroDossierTal ? ` dans le dossier ${infos.numeroDossierTal}` : ""}, concernant le logement situé au ${infos.adresseLogement}, pour ${infos.portee}.`,
+    signataires: [infos.mandant, infos.mandataire],
+  });
 }

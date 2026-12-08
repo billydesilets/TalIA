@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { createApp } from "../app";
 import { createMemoryStore } from "../store/memory";
 import { chargerCatalogue, cheminPdf, formulaireParCode, formulairesPourRecours } from "./catalogue";
-import { chercherArticles, type Article } from "./corpus";
+import { chargerCorpus, chercherArticles, type Article } from "./corpus";
 import { ajouterJours } from "./outils";
 import { listerChamps, remplirFormulaire } from "./pdf";
 import { creerRecuPaiement } from "./recu";
@@ -93,6 +93,16 @@ describe("règlement avant l'audience", () => {
     const doc = await PDFDocument.load(pdf);
     expect(doc.getPageCount()).toBe(1);
     expect(doc.getTitle()).toBe("Reçu de paiement");
+  });
+});
+
+describe("guides du TAL dans le corpus", () => {
+  const corpus = chargerCorpus();
+  it("trouve la règle de représentation d'une compagnie", () => {
+    expect(chercherArticles(corpus, "représenter une compagnie personne morale à l'audience")[0].id).toBe("TAL-REP-MORALE");
+  });
+  it("garde la source officielle de chaque extrait", () => {
+    for (const a of corpus) expect(a.url).toMatch(/^https:\/\/www\.tal\.gouv\.qc\.ca\//);
   });
 });
 

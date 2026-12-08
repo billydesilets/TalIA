@@ -19,8 +19,10 @@ Le rapport liste les PDF changés et les champs ajoutés ou retirés. Après rel
 ## corpus/
 
 Les textes de loi que l'agent cite : Code civil du Québec (art. 1851 à 2000), Loi sur le Tribunal administratif
-du logement (T-15.01) et ses règlements. **Encore vide** : le site LégisQuébec est bloqué par le réseau de la session
-qui a construit cette version. Tant que le corpus est vide, l'agent dit qu'il ne peut citer aucun article.
+du logement (T-15.01) et ses règlements, plus des extraits des guides officiels du TAL.
+
+- `tal-guides.json` : extraits copiés du site du TAL (représentation à l'audience, notification, changement d'adresse), avec leur lien.
+- Code civil et Loi sur le TAL : **pas encore importés**, LégisQuébec est bloqué par le réseau de la session qui a construit cette version.
 
 Format : un ou plusieurs fichiers `.json`, chacun une liste d'articles.
 

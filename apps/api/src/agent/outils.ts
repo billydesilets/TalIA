@@ -4,7 +4,7 @@ import { z } from "zod/v4";
 import { cheminPdf, formulaireParCode, formulairesPourRecours, typesDeRecours, type Catalogue } from "./catalogue";
 import { chercherArticles, type Article } from "./corpus";
 import { listerChamps, remplirFormulaire } from "./pdf";
-import { creerRecuPaiement } from "./recu";
+import { creerMandat, creerRecuPaiement } from "./recu";
 
 export interface FichierGenere {
   id: string;
@@ -44,7 +44,7 @@ export function creerOutils(ctx: ContexteOutils) {
   const chercher = betaZodTool({
     name: "chercher_articles",
     description:
-      "Cherche dans la base juridique officielle (Code civil du Québec, Loi sur le TAL et règlements). " +
+      "Cherche dans la base juridique officielle (Code civil du Québec, Loi sur le TAL, règlements et guides officiels du TAL). " +
       "Renvoie le texte exact des articles, leur source, leur lien et leur date de version. " +
       "À appeler avant toute affirmation juridique. On peut chercher un numéro d'article (ex. « 1971 ») ou des mots (ex. « retard loyer résiliation »).",
     inputSchema: z.object({
@@ -151,5 +151,26 @@ export function creerOutils(ctx: ContexteOutils) {
     },
   });
 
-  return [chercher, formulaires, champs, remplir, date, recu];
+  const mandat = betaZodTool({
+    name: "creer_mandat",
+    description:
+      "Crée un mandat de représentation écrit en PDF, pour qu'une personne physique se fasse représenter au TAL par quelqu'un qui n'est pas avocat. " +
+      "Pas pour une compagnie (il faut une résolution du conseil d'administration, sauf pour un dirigeant ou un avocat). Toutes les valeurs viennent de la personne.",
+    inputSchema: z.object({
+      mandant: z.string().describe("Nom de la personne représentée"),
+      mandataire: z.string().describe("Nom de la personne qui la représentera"),
+      lien: z.string().optional().describe("Lien avec la personne, ex. conjoint, gestionnaire"),
+      adresseLogement: z.string(),
+      numeroDossierTal: z.string().optional(),
+      portee: z.string().describe("Ex. l'audience du 15 janvier 2027, ou toutes les étapes du dossier"),
+    }),
+    run: async (infos) => {
+      const pdf = await creerMandat(infos);
+      const id = randomUUID();
+      ctx.surFichier({ id, code: "MANDAT", nomFichier: "mandat-de-representation.pdf", pdf, remplis: [], ignores: [] });
+      return JSON.stringify({ fichier: id });
+    },
+  });
+
+  return [chercher, formulaires, champs, remplir, date, recu, mandat];
 }
