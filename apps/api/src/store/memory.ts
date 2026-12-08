@@ -24,5 +24,14 @@ export function createMemoryStore(): UserStore {
       user.roles = roles;
       return user;
     },
+    async setNewsletter(userId, value) {
+      const user = users.get(userId);
+      if (!user) return null;
+      user.consents = { ...user.consents, newsletter: value, newsletterUpdatedAt: new Date().toISOString() };
+      return user;
+    },
+    async delete(userId) {
+      return users.delete(userId);
+    },
   };
 }

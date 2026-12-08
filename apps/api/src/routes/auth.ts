@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
-import { ACCOUNT_TYPES } from "@talai/shared";
+import { ACCOUNT_TYPES, LEGAL_VERSION } from "@talai/shared";
 import { hashPassword, verifyPassword } from "../auth/password";
 import { signAccessToken, signRefreshToken, verifyRefreshToken } from "../auth/tokens";
 import type { UserStore } from "../store/types";
@@ -16,6 +16,11 @@ const registerSchema = z
     phone: z.string().trim().min(7).max(30),
     email: z.string().trim().email().max(254),
     password: z.string().min(8).max(200),
+    /** Doit être la version courante : prouve que la personne a vu les bons textes. */
+    acceptedTermsVersion: z.literal(LEGAL_VERSION, {
+      errorMap: () => ({ message: "Vous devez accepter les conditions d'utilisation." }),
+    }),
+    newsletter: z.boolean().default(false),
   })
   .refine((d) => d.accountType !== "entreprise" || !!d.companyName, {
     message: "Le nom de l'entreprise est requis.",
@@ -39,11 +44,18 @@ export function authRouter(store: UserStore) {
       res.status(400).json({ error: "Informations invalides.", fields: parsed.error.flatten().fieldErrors });
       return;
     }
-    const { password, companyName, ...rest } = parsed.data;
+    const { password, companyName, acceptedTermsVersion, newsletter, ...rest } = parsed.data;
+    const now = new Date().toISOString();
     const user = await store.create({
       ...rest,
       companyName: rest.accountType === "entreprise" ? (companyName ?? null) : null,
       passwordHash: await hashPassword(password),
+      consents: {
+        termsVersion: acceptedTermsVersion,
+        termsAcceptedAt: now,
+        newsletter,
+        newsletterUpdatedAt: newsletter ? now : null,
+      },
     });
     if (!user) {
       res.status(409).json({ error: "Un compte existe déjà avec ce courriel." });

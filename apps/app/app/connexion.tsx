@@ -46,6 +46,15 @@ export default function ConnexionScreen() {
             <Text style={styles.link}>Créer un compte</Text>
           </Link>
         </View>
+        <View style={styles.legal}>
+          <Link href="/confidentialite">
+            <Text style={styles.legalLink}>Confidentialité</Text>
+          </Link>
+          <Text style={styles.legalSep}> · </Text>
+          <Link href="/conditions">
+            <Text style={styles.legalLink}>Conditions d'utilisation</Text>
+          </Link>
+        </View>
       </View>
     </ScreenContainer>
   );
@@ -60,4 +69,7 @@ const styles = StyleSheet.create({
   footer: { flexDirection: "row", justifyContent: "center", marginTop: spacing(3) },
   footerText: { color: colors.textMuted },
   link: { color: colors.primary, fontWeight: "700" },
+  legal: { flexDirection: "row", justifyContent: "center", marginTop: spacing(4) },
+  legalLink: { color: colors.textMuted, fontSize: 13, textDecorationLine: "underline" },
+  legalSep: { color: colors.textMuted, fontSize: 13 },
 });

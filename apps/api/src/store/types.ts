@@ -1,4 +1,4 @@
-import type { AccountType, Role } from "@talai/shared";
+import type { AccountType, Consents, Role } from "@talai/shared";
 
 export interface User {
   id: string;
@@ -10,6 +10,7 @@ export interface User {
   lastName: string;
   phone: string;
   roles: Role[];
+  consents: Consents;
 }
 
 export type NewUser = Omit<User, "id" | "roles">;
@@ -25,4 +26,8 @@ export interface UserStore {
   /** Retourne null si le courriel est déjà utilisé. */
   create(user: NewUser): Promise<User | null>;
   setRoles(userId: string, roles: Role[]): Promise<User | null>;
+  /** Accepte ou retire le consentement aux nouvelles par courriel. */
+  setNewsletter(userId: string, value: boolean): Promise<User | null>;
+  /** Supprime le compte et tout ce qui y est rattaché (droit à l'effacement). */
+  delete(userId: string): Promise<boolean>;
 }

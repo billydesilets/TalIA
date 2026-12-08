@@ -30,7 +30,8 @@ export default function AccueilScreen() {
           <Text style={styles.cardText}>Bientôt : tes logements et tes dossiers.</Text>
         </Card>
       ) : null}
-      <View style={{ marginTop: spacing(3) }}>
+      <View style={{ marginTop: spacing(3), gap: spacing(1.5) }}>
+        <PillButton label="Mes données et confidentialité" variant="secondary" onPress={() => router.push("/mes-donnees")} />
         <PillButton
           label="Se déconnecter"
           variant="secondary"
