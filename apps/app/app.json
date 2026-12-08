@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "TALAI",
+    "slug": "talai",
+    "scheme": "talai",
+    "version": "0.0.1",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.talai.app" },
+    "android": { "package": "com.talai.app" },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true }
+  }
+}
