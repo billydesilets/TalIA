@@ -1,0 +1,283 @@
+{
+  "source": "https://www.tal.gouv.qc.ca/fr/formulaires",
+  "verifie_le": "2026-12-08",
+  "note": "PDF officiels téléchargés le 2026-12-07, en français, tous remplissables (champs AcroForm). Dossiers classés par type de demande.",
+  "base_pdf": "https://www.tal.gouv.qc.ca/sites/default/files/",
+  "formulaires": [
+    {
+      "code": "TAL-065",
+      "fichier": "TAL_065_E.pdf",
+      "nom": "Demande relative au non-paiement de loyer",
+      "qui": "locateur",
+      "recours": [
+        "non_paiement_loyer"
+      ],
+      "type": "demande",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/demande-relative-au-non-paiement-de-loyer",
+      "local": "non_paiement_loyer/TAL_065_E.pdf",
+      "champs_remplissables": 124
+    },
+    {
+      "code": "TAL-103",
+      "fichier": "TAL_103_E.pdf",
+      "nom": "Amendement relatif au non-paiement de loyer",
+      "qui": "locateur",
+      "recours": [
+        "non_paiement_loyer"
+      ],
+      "type": "amendement",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/amendement-relatif-au-non-paiement-de-loyer",
+      "local": "non_paiement_loyer/TAL_103_E.pdf",
+      "champs_remplissables": 56
+    },
+    {
+      "code": "TAL-104",
+      "fichier": "TAL_104_E.pdf",
+      "nom": "Amendement relatif au déguerpissement",
+      "qui": "locateur",
+      "recours": [
+        "non_paiement_loyer",
+        "deguerpissement"
+      ],
+      "type": "amendement",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/amendement-relatif-au-deguerpissement",
+      "local": "non_paiement_loyer/TAL_104_E.pdf",
+      "champs_remplissables": 80
+    },
+    {
+      "code": "TAL-066",
+      "fichier": "TAL_066_E.pdf",
+      "nom": "Demande en indemnité de relocation et dommages",
+      "qui": "locateur",
+      "recours": [
+        "abandon_logement"
+      ],
+      "type": "demande",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/demande-en-indemnit%C3%A9-de-relocation-et-dommages",
+      "local": "abandon_logement/TAL_066_E.pdf",
+      "champs_remplissables": 142
+    },
+    {
+      "code": "TAL-002",
+      "fichier": "TAL_002_E.pdf",
+      "nom": "Demande de modification du bail",
+      "qui": "locateur",
+      "recours": [
+        "fixation_loyer",
+        "modification_bail"
+      ],
+      "type": "demande",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/demande-de-modification-du-bail",
+      "local": "fixation_loyer/TAL_002_E.pdf",
+      "champs_remplissables": 124
+    },
+    {
+      "code": "RN",
+      "fichier": "RN_2026_F_N.pdf",
+      "autres_fichiers": [
+        "RN_2026_F.pdf",
+        "ARN_2026_F_N.pdf",
+        "RN_2025_F.pdf",
+        "RN_2025_F_N.pdf",
+        "ARN_2025_F_N.pdf"
+      ],
+      "nom": "Formulaire RN, renseignements nécessaires à la fixation du loyer",
+      "qui": "locateur",
+      "recours": [
+        "fixation_loyer"
+      ],
+      "type": "formulaire_envoye_par_le_tal",
+      "regle": "Version selon l'année et la date de l'avis de modification (avant ou après le 1er janvier 2026). À remplir, notifier et déposer dans les 90 jours.",
+      "page": "https://www.tal.gouv.qc.ca/fr/reconduction-du-bail-et-fixation-de-loyer/renseignements-necessaires-a-la-fixation-du-loyer",
+      "local": "fixation_loyer/RN_2026_F_N.pdf",
+      "champs_remplissables": 157
+    },
+    {
+      "code": "TAL-102",
+      "fichier": "TAL_102_E.pdf",
+      "nom": "Demande de reprise de logement",
+      "qui": "locateur",
+      "recours": [
+        "reprise_logement"
+      ],
+      "type": "demande",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/demande-de-reprise-de-logement",
+      "local": "reprise_logement/TAL_102_E.pdf",
+      "champs_remplissables": 117
+    },
+    {
+      "code": "TAL-145",
+      "fichier": "TAL_145_E.pdf",
+      "nom": "Demande d'éviction pour subdivision, agrandissement ou changement d'affectation (avis transmis à compter du 21 février 2024)",
+      "qui": "locateur",
+      "recours": [
+        "eviction"
+      ],
+      "type": "demande",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/avis-d-eviction-transmis-a-compter-du-21-fevrier-2024",
+      "local": "eviction/TAL_145_E.pdf",
+      "champs_remplissables": 115
+    },
+    {
+      "code": "TAL-005",
+      "fichier": "TAL_005_E.pdf",
+      "nom": "Demande d'expulsion du locataire après la fin du bail",
+      "qui": "locateur",
+      "recours": [
+        "expulsion_fin_bail"
+      ],
+      "type": "demande",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/demande-d-expulsion-du-locataire-apres-la-fin-du-bail",
+      "local": "expulsion_fin_bail/TAL_005_E.pdf",
+      "champs_remplissables": 109
+    },
+    {
+      "code": "TAL-105",
+      "fichier": "TAL_105_E.pdf",
+      "nom": "Demande de conversion en copropriété divise",
+      "qui": "locateur",
+      "recours": [
+        "conversion_copropriete"
+      ],
+      "type": "demande",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/demande-de-conversion-en-copropriete-divise",
+      "local": "conversion_copropriete/TAL_105_E.pdf",
+      "champs_remplissables": 110
+    },
+    {
+      "code": "TAL-001",
+      "fichier": "TAL_001_E.pdf",
+      "nom": "Demande (formulaire général)",
+      "qui": "locateur ou locataire",
+      "recours": [
+        "general",
+        "diminution_loyer",
+        "reparations",
+        "dommages",
+        "acces_logement",
+        "autre"
+      ],
+      "type": "demande",
+      "regle": "Pour tout recours sans formulaire propre. Pas pour le non-paiement, la modification du bail ni l'indemnité de relocation.",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/demande",
+      "local": "general/TAL_001_E.pdf",
+      "champs_remplissables": 106
+    },
+    {
+      "code": "TAL-072",
+      "fichier": "TAL_072_E.pdf",
+      "nom": "Annexe pour renseignements supplémentaires",
+      "qui": "tous",
+      "recours": [
+        "general"
+      ],
+      "type": "annexe",
+      "regle": "Jamais seule : jointe à la Demande TAL-001 quand l'espace manque.",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/annexe-pour-renseignements-supplementaires",
+      "local": "general/TAL_072_E.pdf",
+      "champs_remplissables": 72
+    },
+    {
+      "code": "TAL-049",
+      "fichier": "TAL_049_E.pdf",
+      "nom": "Amendement",
+      "qui": "tous",
+      "recours": [
+        "tous"
+      ],
+      "type": "amendement",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/amendement",
+      "local": "tous/TAL_049_E.pdf",
+      "champs_remplissables": 48
+    },
+    {
+      "code": "TAL-100",
+      "fichier": "TAL_100_E.pdf",
+      "nom": "Liste des pièces",
+      "qui": "tous",
+      "recours": [
+        "tous"
+      ],
+      "type": "piece_jointe",
+      "regle": "Notifiée avec la demande (sauf fixation de loyer seule), puis déposée avec la preuve de notification dans les 45 jours.",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/liste-des-pieces",
+      "local": "tous/TAL_100_E.pdf",
+      "champs_remplissables": 48
+    },
+    {
+      "code": "TAL-101",
+      "fichier": "TAL_101_E.pdf",
+      "nom": "Demande de rétractation",
+      "qui": "tous",
+      "recours": [
+        "apres_decision"
+      ],
+      "type": "demande",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/demande-de-retractation",
+      "local": "apres_decision/TAL_101_E.pdf",
+      "champs_remplissables": 115
+    },
+    {
+      "code": "TAL-048",
+      "fichier": "TAL_048_E.pdf",
+      "nom": "Demande de réinscription au rôle",
+      "qui": "tous",
+      "recours": [
+        "apres_radiation"
+      ],
+      "type": "demande",
+      "regle": "Si la cause a été rayée parce qu'aucune partie n'était présente à l'audience.",
+      "page": "https://www.tal.gouv.qc.ca/fr/formulaires-de-demande-au-tribunal/demande-de-reinscription-au-role",
+      "local": "apres_radiation/TAL_048_E.pdf",
+      "champs_remplissables": 83
+    },
+    {
+      "code": "TAL-011",
+      "fichier": "TAL_011_I.pdf",
+      "nom": "Avis public (partie introuvable)",
+      "qui": "tous",
+      "recours": [
+        "tous"
+      ],
+      "type": "notification",
+      "regle": "Avec l'autorisation du Tribunal seulement.",
+      "page": "https://www.tal.gouv.qc.ca/fr/depot-d-une-demande/notification-d-une-demande-a-l-autre-partie",
+      "local": "tous/TAL_011_I.pdf",
+      "champs_remplissables": 88
+    },
+    {
+      "code": "TAL-013",
+      "fichier": "TAL_013_E.pdf",
+      "nom": "Désistement ou entente",
+      "qui": "partie demanderesse (désistement) ou les deux parties (entente)",
+      "recours": [
+        "tous",
+        "reglement_amiable"
+      ],
+      "type": "fin_de_dossier",
+      "regle": "Désistement : signé par la partie demanderesse, il ferme le dossier. Entente : signée par les parties, elle ferme le dossier une fois produite au TAL, sauf si la partie demanderesse demande par écrit la suspension du dossier (case Suspension). À transmettre au TAL avec le numéro de dossier.",
+      "page": "https://www.tal.gouv.qc.ca/fr/modeles-d-avis/desistement-ou-entente",
+      "local": "tous/TAL_013_E.pdf",
+      "champs_remplissables": 45
+    },
+    {
+      "code": "TAL-009",
+      "fichier": "TAL_009_E.pdf",
+      "nom": "Acte de représentation – Avocat",
+      "qui": "avocat qui représente une partie",
+      "recours": [
+        "tous",
+        "representation"
+      ],
+      "type": "representation",
+      "regle": "L'avocat le transmet au Tribunal. Un avocat ne peut pas représenter une partie quand la demande vise seulement une petite créance (15 000 $ ou moins, sans les intérêts). Pour un mandataire qui n'est pas avocat, il n'y a pas de formulaire du TAL : il faut un mandat écrit et signé (personne physique) ou une résolution du conseil d'administration (personne morale).",
+      "page": "https://www.tal.gouv.qc.ca/fr/Personnes-visees-par-la-representation-a-l-audience",
+      "local": "tous/TAL_009_E.pdf",
+      "champs_remplissables": 51
+    }
+  ],
+  "a_completer": [
+    "Annexes d'ajustement aux exigences légales (6 types de bail) : /fr/formulaires-de-demande-au-tribunal/ajustement-bail-*",
+    "Modèles d'avis entre locateur et locataire (augmentation, reprise, avis au nouveau locataire, désistement ou entente) : /fr/modeles-d-avis/trouver-un-modele-d-avis"
+  ]
+}

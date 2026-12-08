@@ -48,3 +48,15 @@ npm test
 - Téléversement du bail, lu au complet par l'IA.
 - Avis d'augmentation de loyer.
 - Bulle de conversation avec l'IA pour monter le dossier au TAL.
+
+## Assistant IA du TAL
+
+`POST /agent/message` (connecté) : `{ messages: [{ role, content }], dossier? }` → `{ reponse, fichiers }`.
+
+- Modèle : Claude Opus 5.5, avec la boucle d'outils du SDK Anthropic (`toolRunner`). Clé : `ANTHROPIC_API_KEY`.
+- Outils de l'agent : chercher un article de loi, trouver les formulaires d'un type de demande,
+  lister les champs d'un PDF du TAL, remplir le vrai PDF, calculer une date limite.
+- Il doit citer l'article de loi pour chaque affirmation juridique, et ne jamais inventer de délai ni de donnée.
+- Un formulaire rempli se télécharge avec `GET /agent/fichiers/:id` (même personne, pendant 1 h).
+
+Les formulaires et les textes de loi sont dans [`legal/`](legal/README.md).

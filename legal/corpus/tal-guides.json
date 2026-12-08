@@ -1,0 +1,98 @@
+[
+  {
+    "id": "TAL-REP-PHYSIQUE",
+    "source": "Tribunal administratif du logement, Personnes visées par la représentation à l'audience",
+    "numero": "TAL-REP-PHYSIQUE",
+    "texte": "Personne physique. Qui peut représenter à l'audience : tout mandataire de son choix, à l'exception d'un professionnel radié, déclaré inhabile à exercer sa profession ou dont le droit d'exercer des activités professionnelles a été limité ou suspendu. Formalités : s'il s'agit d'un mandataire autre qu'un avocat, ce mandataire doit fournir au Tribunal un mandat écrit, signé par la personne qu'il représente. (Mots-clés : representation personne physique)",
+    "url": "https://www.tal.gouv.qc.ca/fr/Personnes-visees-par-la-representation-a-l-audience",
+    "a_jour_au": "2026-12-08"
+  },
+  {
+    "id": "TAL-REP-MORALE",
+    "source": "Tribunal administratif du logement, Personnes visées par la représentation à l'audience",
+    "numero": "TAL-REP-MORALE",
+    "texte": "Personne morale. Qui peut représenter à l'audience : un dirigeant; tout mandataire autorisé par le conseil d'administration; un avocat. Formalités : sauf s'il s'agit d'un avocat ou d'un dirigeant, un mandataire doit fournir au Tribunal une résolution dûment adoptée par le conseil d'administration l'autorisant à représenter la personne morale. Pour un dirigeant, une copie du Registraire des entreprises (REQ) est suffisante. (Mots-clés : representation personne morale compagnie entreprise)",
+    "url": "https://www.tal.gouv.qc.ca/fr/Personnes-visees-par-la-representation-a-l-audience",
+    "a_jour_au": "2026-12-08"
+  },
+  {
+    "id": "TAL-REP-FIDUCIE",
+    "source": "Tribunal administratif du logement, Personnes visées par la représentation à l'audience",
+    "numero": "TAL-REP-FIDUCIE",
+    "texte": "Fiducie. Qui peut représenter : un fiduciaire (sauf un fiduciaire de litige); un avocat. Formalités : le fiduciaire doit fournir au Tribunal l'acte de fiducie. (Mots-clés : representation fiducie)",
+    "url": "https://www.tal.gouv.qc.ca/fr/Personnes-visees-par-la-representation-a-l-audience",
+    "a_jour_au": "2026-12-08"
+  },
+  {
+    "id": "TAL-REP-SUCCESSION",
+    "source": "Tribunal administratif du logement, Personnes visées par la représentation à l'audience",
+    "numero": "TAL-REP-SUCCESSION",
+    "texte": "Succession. Qui peut représenter : un liquidateur; un avocat. Formalités : sauf s'il l'est de plein droit en vertu de la loi, le liquidateur de la succession doit démontrer son titre au Tribunal par testament accompagné de la recherche testamentaire et, s'il n'y a pas de testament, par l'acte de désignation. (Mots-clés : representation succession liquidateur)",
+    "url": "https://www.tal.gouv.qc.ca/fr/Personnes-visees-par-la-representation-a-l-audience",
+    "a_jour_au": "2026-12-08"
+  },
+  {
+    "id": "TAL-REP-CURATEUR",
+    "source": "Tribunal administratif du logement, Personnes visées par la représentation à l'audience",
+    "numero": "TAL-REP-CURATEUR",
+    "texte": "Curateur public. Qui peut représenter : le Curateur public lui-même; un membre de son personnel; toute autre personne qu'il autorise par écrit. Formalités : le représentant doit démontrer au Tribunal son titre de Curateur public, son statut d'employé du Curateur public ou qu'il détient une autorisation écrite de ce dernier, selon le cas. (Mots-clés : representation curateur public)",
+    "url": "https://www.tal.gouv.qc.ca/fr/Personnes-visees-par-la-representation-a-l-audience",
+    "a_jour_au": "2026-12-08"
+  },
+  {
+    "id": "TAL-REP-SOCIETE",
+    "source": "Tribunal administratif du logement, Personnes visées par la représentation à l'audience",
+    "numero": "TAL-REP-SOCIETE",
+    "texte": "Sociétés (en nom collectif, en commandite, en participation) et associations (au sens du Code civil du Québec). Qui peut représenter : tous les associés ou membres; l'un des associés ou des membres mandatés par les autres; un avocat. Formalités : l'associé ou le membre doit démontrer au Tribunal qu'il détient un mandat des autres associés de la société ou membres de l'association. Les règles de l'article 72 de la Loi sur le Tribunal administratif du logement s'appliquent à l'associé ou au membre selon qu'il s'agit d'une personne physique ou morale. Dans le cas de la société en commandite, seul le commandité est autorisé à ester en justice. (Mots-clés : representation societe association associes)",
+    "url": "https://www.tal.gouv.qc.ca/fr/Personnes-visees-par-la-representation-a-l-audience",
+    "a_jour_au": "2026-12-08"
+  },
+  {
+    "id": "TAL-REP-AVANT-2024",
+    "source": "Tribunal administratif du logement, Personnes visées par la représentation à l'audience",
+    "numero": "TAL-REP-AVANT-2024",
+    "texte": "Si la demande a été introduite avant le 21 février 2024, une personne physique peut être représentée uniquement par son conjoint ou par un avocat. Elle peut aussi être représentée par un parent, un allié ou un ami à certaines conditions. Une personne morale peut uniquement être représentée par un administrateur, un dirigeant, un employé à son seul service, ou un avocat. La partie représentée par un mandataire autre qu'un conjoint ou un avocat doit fournir au Tribunal un mandat écrit, signé et indiquant, dans le cas d'une personne physique, les causes qui l'empêchent d'agir par elle-même. Ce mandat doit être gratuit. (Mots-clés : representation demande avant 21 fevrier 2024)",
+    "url": "https://www.tal.gouv.qc.ca/fr/Personnes-visees-par-la-representation-a-l-audience",
+    "a_jour_au": "2026-12-08"
+  },
+  {
+    "id": "TAL-REP-AVOCAT",
+    "source": "Tribunal administratif du logement, Personnes visées par la représentation à l'audience",
+    "numero": "TAL-REP-AVOCAT",
+    "texte": "Représentation par avocat : l'avocat doit transmettre au Tribunal un Acte de représentation (formulaire TAL-009). Lorsque le seul objet de la demande est le recouvrement d'une petite créance (15 000 $ ou moins, sans les intérêts), l'avocat ne peut représenter une partie à un litige devant le Tribunal administratif du logement. La référence au recouvrement d'une petite créance doit s'entendre du montant dans le recours intenté à l'origine. (Mots-clés : representation avocat petite creance acte de representation)",
+    "url": "https://www.tal.gouv.qc.ca/fr/Personnes-visees-par-la-representation-a-l-audience",
+    "a_jour_au": "2026-12-08"
+  },
+  {
+    "id": "TAL-REP-MANDATAIRE-ROLE",
+    "source": "Tribunal administratif du logement, Préparation à une audience",
+    "numero": "TAL-REP-MANDATAIRE-ROLE",
+    "texte": "Si vous avez un motif sérieux de ne pas vous présenter à l'audience, vous pouvez mandater une autre personne pour vous représenter. Rôle du mandataire : à l'audience, votre mandataire agit en votre nom. Il ne peut toutefois témoigner que s'il possède une connaissance personnelle des faits. À défaut, il doit être en mesure de prouver ces faits par des témoins ou autrement, comme vous l'auriez fait. (Mots-clés : representation role du mandataire temoigner)",
+    "url": "https://www.tal.gouv.qc.ca/fr/audience/preparation-a-une-audience",
+    "a_jour_au": "2026-12-08"
+  },
+  {
+    "id": "TAL-NOTIF-45J",
+    "source": "Tribunal administratif du logement, Préparation à une audience",
+    "numero": "TAL-NOTIF-45J",
+    "texte": "La partie demanderesse doit, après la production de la demande au Tribunal, en notifier une copie aux autres parties, accompagnée des pièces à son soutien ou d'une liste des pièces indiquant que celles-ci sont accessibles sur demande. Elle doit ensuite, dans les 45 jours de l'introduction de la demande, déposer au Tribunal la preuve de cette notification (p. ex. : le rapport de l'huissier) ainsi que la liste des pièces au soutien de la demande. Le Tribunal peut toujours choisir de convoquer les parties avant la fin de ce délai même si la preuve de notification n'a pas été déposée, auquel cas la preuve de notification doit être produite à l'audience, sous peine du rejet de la demande. La demande peut notamment être notifiée par courrier recommandé, par service de messagerie ou par huissier. (Mots-clés : notification preuve 45 jours liste des pieces)",
+    "url": "https://www.tal.gouv.qc.ca/fr/audience/preparation-a-une-audience",
+    "a_jour_au": "2026-12-08"
+  },
+  {
+    "id": "TAL-ADRESSE",
+    "source": "Tribunal administratif du logement, Préparation à une audience",
+    "numero": "TAL-ADRESSE",
+    "texte": "L'avis d'audition est transmis aux adresses déclarées au dossier. Vous devez informer le Tribunal et les autres parties de tous vos changements d'adresse puisque le Tribunal peut procéder à une audience même en votre absence et rendre une décision. Si vous faites défaut d'aviser de votre changement d'adresse, vous ne pourrez pas demander la rétractation en invoquant avoir reçu l'avis d'audition à votre ancienne adresse. (Mots-clés : changement d'adresse avis d'audition retractation)",
+    "url": "https://www.tal.gouv.qc.ca/fr/audience/preparation-a-une-audience",
+    "a_jour_au": "2026-12-08"
+  },
+  {
+    "id": "TAL-DEFENDERESSE",
+    "source": "Tribunal administratif du logement, Préparation à une audience",
+    "numero": "TAL-DEFENDERESSE",
+    "texte": "Celui qui agit comme partie défenderesse n'a aucune procédure de contestation écrite à produire au Tribunal, mais cela ne signifie pas qu'il n'a rien à faire en attendant l'audience : il doit bien se préparer en vue de l'audience. (Mots-clés : partie defenderesse contestation ecrite preparation audience)",
+    "url": "https://www.tal.gouv.qc.ca/fr/audience/preparation-a-une-audience",
+    "a_jour_au": "2026-12-08"
+  }
+]

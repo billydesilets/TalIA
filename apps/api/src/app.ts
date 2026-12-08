@@ -2,12 +2,13 @@ import cors from "cors";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
+import { agentRouter, type OptionsAgent } from "./routes/agent";
 import { authRouter } from "./routes/auth";
 import { meRouter } from "./routes/me";
 import type { UserStore } from "./store/types";
 
 /** Construit l'app sans ouvrir de port, pour que les tests puissent la piloter avec supertest. */
-export function createApp(store: UserStore) {
+export function createApp(store: UserStore, agent: OptionsAgent = {}) {
   const app = express();
   app.use(helmet());
   app.use(cors());
@@ -19,6 +20,7 @@ export function createApp(store: UserStore) {
   });
   app.use("/auth", authRouter(store));
   app.use("/me", meRouter(store));
+  app.use("/agent", agentRouter(agent));
 
   return app;
 }
