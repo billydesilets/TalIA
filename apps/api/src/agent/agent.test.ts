@@ -9,7 +9,7 @@ import { chargerCatalogue, cheminPdf, formulaireParCode, formulairesPourRecours 
 import { chargerCorpus, chercherArticles, type Article } from "./corpus";
 import { ajouterJours } from "./outils";
 import { listerChamps, remplirFormulaire } from "./pdf";
-import { creerRecuPaiement } from "./recu";
+import { creerMandat, creerRecuPaiement, creerResolution } from "./recu";
 
 const catalogue = chargerCatalogue();
 
@@ -103,6 +103,43 @@ describe("guides du TAL dans le corpus", () => {
   });
   it("garde la source officielle de chaque extrait", () => {
     for (const a of corpus) expect(a.url).toMatch(/^https:\/\/www\.tal\.gouv\.qc\.ca\//);
+  });
+});
+
+describe("documents de représentation", () => {
+  it("crée une résolution avec une page de plus quand il y a beaucoup d'administrateurs", async () => {
+    const pdf = await creerResolution({
+      compagnie: "Immeubles Exemple inc.",
+      neq: "1234567890",
+      lieu: "Sherbrooke",
+      numeroDossierTal: "123456 31 20261101 G",
+      dateAdoption: "2026-12-08",
+      administrateurs: [
+        { nom: "Ana Roy", role: "présidente" },
+        { nom: "Ben Roy", role: "vice-président" },
+        { nom: "Cam Roy", role: "secrétaire" },
+        { nom: "Dan Roy", role: "trésorier" },
+        { nom: "Eve Roy", role: "administratrice" },
+      ],
+      representant: "Fred Côté",
+      fonctionRepresentant: "gestionnaire de l'immeuble",
+      adresseLogement: "123, rue Principale, app. 4, Sherbrooke",
+      portee: "toutes les étapes du dossier",
+    });
+    const doc = await PDFDocument.load(pdf);
+    expect(doc.getTitle()).toBe("Résolution du conseil d'administration");
+    expect(doc.getPageCount()).toBe(2);
+  });
+
+  it("crée un mandat d'une page", async () => {
+    const pdf = await creerMandat({
+      mandant: "Alex Tremblay",
+      mandataire: "Sam Tremblay",
+      lien: "conjoint",
+      adresseLogement: "123, rue Principale",
+      portee: "l'audience du 15 janvier 2027",
+    });
+    expect((await PDFDocument.load(pdf)).getPageCount()).toBe(1);
   });
 });
 

@@ -4,7 +4,7 @@ import { z } from "zod/v4";
 import { cheminPdf, formulaireParCode, formulairesPourRecours, typesDeRecours, type Catalogue } from "./catalogue";
 import { chercherArticles, type Article } from "./corpus";
 import { listerChamps, remplirFormulaire } from "./pdf";
-import { creerMandat, creerRecuPaiement } from "./recu";
+import { creerMandat, creerRecuPaiement, creerResolution } from "./recu";
 
 export interface FichierGenere {
   id: string;
@@ -155,7 +155,7 @@ export function creerOutils(ctx: ContexteOutils) {
     name: "creer_mandat",
     description:
       "Crée un mandat de représentation écrit en PDF, pour qu'une personne physique se fasse représenter au TAL par quelqu'un qui n'est pas avocat. " +
-      "Pas pour une compagnie (il faut une résolution du conseil d'administration, sauf pour un dirigeant ou un avocat). Toutes les valeurs viennent de la personne.",
+      "Pas pour une compagnie (utilise creer_resolution). Avant d'appeler, demande une question à la fois : qui est représenté, par qui, son lien, l'adresse du logement, le numéro de dossier et pour quoi. Toutes les valeurs viennent de la personne.",
     inputSchema: z.object({
       mandant: z.string().describe("Nom de la personne représentée"),
       mandataire: z.string().describe("Nom de la personne qui la représentera"),
@@ -172,5 +172,33 @@ export function creerOutils(ctx: ContexteOutils) {
     },
   });
 
-  return [chercher, formulaires, champs, remplir, date, recu, mandat];
+  const resolution = betaZodTool({
+    name: "creer_resolution",
+    description:
+      "Crée en PDF la résolution du conseil d'administration qui autorise une personne à représenter une compagnie au TAL, prête à signer par chaque administrateur. " +
+      "À utiliser quand le représentant n'est ni un dirigeant ni un avocat. Avant d'appeler, demande une question à la fois : le nom exact de la compagnie, " +
+      "son NEQ (facultatif), la date d'adoption, les administrateurs avec leur rôle, le représentant et sa fonction, l'adresse du logement, le numéro de dossier et pour quoi il représente.",
+    inputSchema: z.object({
+      compagnie: z.string(),
+      neq: z.string().optional(),
+      dateAdoption: z.string(),
+      lieu: z.string().optional(),
+      administrateurs: z
+        .array(z.object({ nom: z.string(), role: z.string().describe("Ex. président, secrétaire") }))
+        .min(1),
+      representant: z.string(),
+      fonctionRepresentant: z.string().optional(),
+      adresseLogement: z.string(),
+      numeroDossierTal: z.string().optional(),
+      portee: z.string().describe("Ex. l'audience du 15 janvier 2027, ou toutes les étapes du dossier"),
+    }),
+    run: async (infos) => {
+      const pdf = await creerResolution(infos);
+      const id = randomUUID();
+      ctx.surFichier({ id, code: "RESOLUTION", nomFichier: "resolution-conseil-administration.pdf", pdf, remplis: [], ignores: [] });
+      return JSON.stringify({ fichier: id });
+    },
+  });
+
+  return [chercher, formulaires, champs, remplir, date, recu, mandat, resolution];
 }

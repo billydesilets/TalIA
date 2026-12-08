@@ -19,13 +19,15 @@ interface DocumentSimple {
   champs: [string, string][];
   declaration: string;
   signataires: string[];
+  /** Lignes de signature : « Signature de X » par défaut, ou un libellé complet. */
+  libelleSignature?: (nom: string) => string;
 }
 
 /** Document d'une page : titre, champs, déclaration, lignes de signature et de date. */
 async function documentSimple(d: DocumentSimple): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.setTitle(d.titre);
-  const page = doc.addPage([612, 792]);
+  let page = doc.addPage([612, 792]);
   const normal = await doc.embedFont(StandardFonts.Helvetica);
   const gras = await doc.embedFont(StandardFonts.HelveticaBold);
   const encre = rgb(0.06, 0.09, 0.16);
@@ -70,16 +72,20 @@ async function documentSimple(d: DocumentSimple): Promise<Uint8Array> {
   }
 
   for (const nom of d.signataires) {
+    if (y < 150) {
+      page = doc.addPage([612, 792]);
+      y = 740;
+    }
     y -= 56;
     page.drawLine({ start: { x: 64, y }, end: { x: 330, y }, thickness: 0.8, color: encre });
     page.drawLine({ start: { x: 380, y }, end: { x: 548, y }, thickness: 0.8, color: encre });
     y -= 14;
-    texte(`Signature de ${nom}`, 64, 9, normal, gris);
+    texte(d.libelleSignature ? d.libelleSignature(nom) : `Signature de ${nom}`, 64, 9, normal, gris);
     texte("Date", 380, 9, normal, gris);
   }
 
   y = 64;
-  texte("Gardez une copie signée. Préparé avec Talia.", 64, 9, normal, gris);
+  texte("Gardez une copie signée. Préparé avec Talia. Ce document ne remplace pas un conseil juridique.", 64, 9, normal, gris);
   return doc.save();
 }
 
@@ -137,5 +143,57 @@ export function creerMandat(infos: InfosMandat): Promise<Uint8Array> {
     champs,
     declaration: `Je, soussigné(e), ${infos.mandant}, donne mandat à ${infos.mandataire} de me représenter devant le Tribunal administratif du logement${infos.numeroDossierTal ? ` dans le dossier ${infos.numeroDossierTal}` : ""}, concernant le logement situé au ${infos.adresseLogement}, pour ${infos.portee}.`,
     signataires: [infos.mandant, infos.mandataire],
+  });
+}
+
+export interface Administrateur {
+  nom: string;
+  /** Ex. président, vice-présidente, secrétaire, trésorier, administrateur. */
+  role: string;
+}
+
+export interface InfosResolution {
+  compagnie: string;
+  neq?: string;
+  dateAdoption: string;
+  lieu?: string;
+  administrateurs: Administrateur[];
+  representant: string;
+  fonctionRepresentant?: string;
+  adresseLogement: string;
+  numeroDossierTal?: string;
+  portee: string;
+}
+
+/**
+ * Résolution du conseil d'administration qui autorise une personne (autre qu'un dirigeant
+ * ou un avocat) à représenter la compagnie au TAL, comme le TAL l'exige.
+ */
+export function creerResolution(infos: InfosResolution): Promise<Uint8Array> {
+  const champs: [string, string][] = [["Compagnie", infos.compagnie]];
+  if (infos.neq) champs.push(["NEQ", infos.neq]);
+  champs.push(["Date d'adoption", infos.dateAdoption]);
+  if (infos.lieu) champs.push(["Lieu", infos.lieu]);
+  champs.push([
+    "Administrateurs",
+    infos.administrateurs.map((a) => `${a.nom} (${a.role})`).join(", "),
+  ]);
+  champs.push([
+    "Représentant(e) autorisé(e)",
+    infos.fonctionRepresentant ? `${infos.representant}, ${infos.fonctionRepresentant}` : infos.representant,
+  ]);
+  champs.push(["Logement", infos.adresseLogement]);
+  if (infos.numeroDossierTal) champs.push(["Dossier au TAL", infos.numeroDossierTal]);
+
+  return documentSimple({
+    titre: "Résolution du conseil d'administration",
+    sousTitre: `${infos.compagnie}. Autorisation de représenter la compagnie au Tribunal administratif du logement.`,
+    champs,
+    declaration:
+      `Il est résolu que ${infos.representant} soit autorisé(e) à représenter ${infos.compagnie} devant le Tribunal administratif du logement` +
+      `${infos.numeroDossierTal ? `, dans le dossier ${infos.numeroDossierTal},` : ""} concernant le logement situé au ${infos.adresseLogement}, ` +
+      `pour ${infos.portee}, et à signer tout document utile à cette fin. Adoptée par le conseil d'administration le ${infos.dateAdoption}.`,
+    signataires: infos.administrateurs.map((a) => `${a.nom}, ${a.role}`),
+    libelleSignature: (nom) => `Signature de ${nom}`,
   });
 }
