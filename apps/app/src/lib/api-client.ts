@@ -73,6 +73,10 @@ export interface RegisterParams {
   phone: string;
   email: string;
   password: string;
+  /** Version des conditions affichées et acceptées (LEGAL_VERSION). */
+  acceptedTermsVersion: string;
+  /** Nouvelles par courriel : seulement si la personne a coché la case. */
+  newsletter: boolean;
 }
 
 export async function register(params: RegisterParams): Promise<Me> {
@@ -93,4 +97,21 @@ export async function hasTokens() {
 export const me = {
   get: () => apiFetch<Me>("/me"),
   setRole: (choice: RoleChoice) => apiFetch<Me>("/me/role", { method: "PUT", body: JSON.stringify({ choice }) }),
+  setNewsletter: (newsletter: boolean) =>
+    apiFetch<Me>("/me/consentements", { method: "PUT", body: JSON.stringify({ newsletter }) }),
+  /** Toutes les données du compte, en JSON (droit à la portabilité). */
+  exportData: () => apiFetch<unknown>("/me/export"),
+  /** Supprime le compte. L'API répond 204 sans contenu. */
+  deleteAccount: async (password: string) => {
+    let accessToken = await getToken(ACCESS_TOKEN_KEY);
+    let res = await rawFetch("/me", { method: "DELETE", body: JSON.stringify({ password }) }, accessToken);
+    if (res.status === 401 && (accessToken = await refreshAccessToken())) {
+      res = await rawFetch("/me", { method: "DELETE", body: JSON.stringify({ password }) }, accessToken);
+    }
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new ApiError(res.status, body?.error ?? "Impossible de supprimer le compte.");
+    }
+    await clearTokens();
+  },
 };

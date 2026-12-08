@@ -24,9 +24,27 @@ export interface Me {
   phone: string;
   /** Vide tant que l'utilisateur n'a pas choisi son rôle. */
   roles: Role[];
+  consents: Consents;
 }
 
 /** Nom à afficher : l'entreprise si c'en est une, sinon le prénom. */
 export function greetingName(me: Pick<Me, "accountType" | "companyName" | "firstName">): string {
   return me.accountType === "entreprise" && me.companyName ? me.companyName : me.firstName;
+}
+
+/**
+ * Version des textes juridiques (conditions d'utilisation et politique de
+ * confidentialité). À changer chaque fois qu'un de ces textes change de façon
+ * importante : les utilisateurs devront alors les accepter de nouveau.
+ */
+export const LEGAL_VERSION = "2026-12-08";
+
+/** Ce que l'utilisateur a accepté ou refusé, et quand (preuve du consentement). */
+export interface Consents {
+  /** Version des conditions acceptées à la création du compte. */
+  termsVersion: string;
+  termsAcceptedAt: string;
+  /** Nouvelles et conseils par courriel. Facultatif, refusé par défaut. */
+  newsletter: boolean;
+  newsletterUpdatedAt: string | null;
 }

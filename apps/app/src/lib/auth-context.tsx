@@ -8,6 +8,8 @@ interface AuthState {
   login: (email: string, password: string) => Promise<void>;
   register: (params: api.RegisterParams) => Promise<void>;
   chooseRole: (choice: RoleChoice) => Promise<void>;
+  setNewsletter: (value: boolean) => Promise<void>;
+  deleteAccount: (password: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -40,6 +42,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     async chooseRole(choice) {
       setUser(await api.me.setRole(choice));
+    },
+    async setNewsletter(value) {
+      setUser(await api.me.setNewsletter(value));
+    },
+    async deleteAccount(password) {
+      await api.me.deleteAccount(password);
+      setUser(null);
     },
     async logout() {
       await api.clearTokens();
